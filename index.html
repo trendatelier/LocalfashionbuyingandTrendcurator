@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로컬 패션 바잉 & 트렌드 큐레이터</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+            background: #1a1a2e;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 네비게이션 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 25px 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 50px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #a855f7;
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            margin-top: 80px;
+            padding: 120px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            line-height: 1.2;
+            letter-spacing: -2px;
+        }
+
+        .hero .subtitle {
+            font-size: 28px;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .hero .brand {
+            font-size: 20px;
+            color: #a855f7;
+            margin-top: 40px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* 섹션 공통 스타일 */
+        section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 60px;
+        }
+
+        section h2 {
+            font-size: 48px;
+            background: linear-gradient(135deg, #ffffff 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 70px;
+            text-align: center;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .section-dark {
+            background: #16213e;
+        }
+
+        .section-darker {
+            background: #0f3460;
+        }
+
+        /* 문제 정의 섹션 */
+        .problem-intro {
+            text-align: center;
+            color: #b8b8b8;
+            font-size: 20px;
+            max-width: 900px;
+            margin: 0 auto 80px;
+            line-height: 1.8;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .problem-card {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+            padding: 50px;
+            border-radius: 24px;
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #a855f7;
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.4);
+        }
+
+        .problem-card:hover::before {
+            opacity: 1;
+        }
+
+        .problem-card h3 {
+            font-size: 28px;
+            color: #ffffff;
+            margin-bottom: 25px;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+
+        .problem-card p {
+            color: #c0c0c0;
+            line-height: 1.9;
+            font-size: 17px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 솔루션 섹션 */
+        .solution-intro {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 80px;
+        }
+
+        .solution-intro p {
+            font-size: 22px;
+            color: #d0d0d0;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .value-props {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            padding: 60px 40px;
+            border-radius: 24px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transition: all 0.6s;
+        }
+
+        .value-card:hover::before {
+            top: -50%;
+            left: -50%;
+        }
+
+        .value-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 80px rgba(168, 85, 247, 0.6);
+        }
+
+        .value-card h3 {
+            font-size: 26px;
+            margin-bottom: 25px;
+            color: #ffffff;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+
+        .value-card p {
+            line-height: 1.9;
+            font-size: 17px;
+            color: rgba(255,255,255,0.95);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 기능 혜택 섹션 */
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .feature {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            background: rgba(168, 85, 247, 0.05);
+            padding: 50px;
+            border-radius: 24px;
+            border: 2px solid rgba(168, 85, 247, 0.2);
+            transition: all 0.4s;
+        }
+
+        .feature:hover {
+            border-color: #a855f7;
+            transform: translateX(10px);
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.3);
+        }
+
+        .feature:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .feature:nth-child(even):hover {
+            transform: translateX(-10px);
+        }
+
+        .feature-icon {
+            font-size: 80px;
+            min-width: 140px;
+            text-align: center;
+            filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.5));
+        }
+
+        .feature-content h3 {
+            font-size: 32px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .feature-content .core {
+            color: #a855f7;
+            margin-bottom: 15px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .feature-content .benefit {
+            color: #c0c0c0;
+            line-height: 1.9;
+            padding-left: 25px;
+            border-left: 4px solid #ec4899;
+            font-size: 17px;
+        }
+
+        /* 신뢰 섹션 */
+        .trust-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .trust-item {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+            padding: 50px;
+            margin-bottom: 40px;
+            border-radius: 24px;
+            border-left: 6px solid #a855f7;
+            transition: all 0.4s;
+        }
+
+        .trust-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.3);
+        }
+
+        .trust-item h3 {
+            color: #ffffff;
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .trust-item p {
+            color: #c0c0c0;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        /* 가격 섹션 */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 50px;
+            margin-top: 80px;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%);
+            padding: 60px 50px;
+            border-radius: 24px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            border: 2px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #a855f7;
+            box-shadow: 0 30px 80px rgba(168, 85, 247, 0.5);
+        }
+
+        .pricing-card.premium {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            border: 3px solid #ffffff;
+        }
+
+        .pricing-card h3 {
+            font-size: 32px;
+            color: #ffffff;
+            margin-bottom: 25px;
+            font-weight: 900;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: rgba(255,255,255,0.5);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .special-price {
+            font-size: 56px;
+            color: #ffffff;
+            font-weight: 900;
+            margin-bottom: 25px;
+            text-shadow: 0 0 30px rgba(168, 85, 247, 0.8);
+        }
+
+        .special-price small {
+            font-size: 22px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .pricing-features {
+            text-align: left;
+            margin: 40px 0;
+            padding: 40px 0;
+            border-top: 2px solid rgba(255,255,255,0.2);
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .pricing-features li {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 18px;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ec4899;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #ec4899 0%, #f97316 100%);
+            color: #ffffff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 20px rgba(236, 72, 153, 0.4);
+        }
+
+        /* CTA 섹션 */
+        .cta-section {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle fill="white" opacity="0.05" cx="50" cy="50" r="40"/></svg>');
+            animation: float 15s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .cta-section h2 {
+            color: #ffffff;
+            font-size: 52px;
+            margin-bottom: 40px;
+            text-shadow: 0 0 40px rgba(0,0,0,0.3);
+            background: none;
+            -webkit-text-fill-color: #ffffff;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            font-size: 22px;
+            margin-bottom: 60px;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ffffff;
+            color: #a855f7;
+            padding: 25px 70px;
+            font-size: 22px;
+            font-weight: 900;
+            text-decoration: none;
+            border-radius: 60px;
+            transition: all 0.4s;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            background: #1a1a2e;
+            color: #ffffff;
+        }
+
+        .highlight {
+            color: #ec4899;
+            font-weight: 900;
+        }
+
+        .pricing-note {
+            text-align: center;
+            margin-top: 70px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            border-radius: 20px;
+            border: 2px solid rgba(168, 85, 247, 0.4);
+        }
+
+        .pricing-note p {
+            font-size: 22px;
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .pricing-note span {
+            font-size: 18px;
+            color: #c0c0c0;
+            font-weight: 400;
+        }
+
+        .free-badge {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            padding: 10px 25px;
+            border-radius: 10px;
+            display: inline-block;
+            font-weight: 900;
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero .subtitle {
+                font-size: 20px;
+            }
+
+            nav ul {
+                gap: 20px;
+                flex-wrap: wrap;
+                padding: 0 20px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            section {
+                padding: 80px 30px;
+            }
+
+            section h2 {
+                font-size: 32px;
+            }
+
+            .feature {
+                flex-direction: column !important;
+                padding: 30px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .value-props {
+                grid-template-columns: 1fr;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#problem">문제</a></li>
+            <li><a href="#solution">솔루션</a></li>
+            <li><a href="#features">혜택</a></li>
+            <li><a href="#trust">신뢰</a></li>
+            <li><a href="#pricing">가격</a></li>
+            <li><a href="#cta">신청</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>매주, 서울 트렌드의<br>가장 뜨거운 1%를<br>당신의 매장으로.</h1>
+            <p class="subtitle">더 이상 '감'이 아닌 '데이터'로 바잉하세요.</p>
+            <p class="brand">Local Fashion Buying & Trend Curator</p>
+        </div>
+    </div>
+
+    <section id="problem">
+        <h2>😓 바잉(Buying) 때문에 주 7일이 부족한<br>지역 편집숍 사장님께</h2>
+        <p class="problem-intro">
+            지역에서 매장을 운영하는 당신은 누구보다 감각적이지만,<br>
+            <strong style="color: #a855f7;">시간과 정보의 격차는 거대한 장벽</strong>입니다.
+        </p>
+        
+        <div class="problem-grid">
+            <div class="problem-card">
+                <h3>⏰ 시간 낭비</h3>
+                <p>수도권까지 이동해 바잉하는 데 드는 막대한 시간과 비용. 하루를 쏟아도 확신이 서지 않는 선택들.</p>
+            </div>
+            <div class="problem-card">
+                <h3>📉 정보 격차</h3>
+                <p>인스타그램 피드가 아닌, '실제 판매로 연결되는 핵심 트렌드' 정보의 부재. 무엇이 진짜 팔릴까?</p>
+            </div>
+            <div class="problem-card">
+                <h3>📦 재고 리스크</h3>
+                <p>'남들이 하니까' 또는 '감'으로 바잉하여 재고로 쌓이는 상품들. 결국 마진을 깎아 처분하는 악순환.</p>
+            </div>
+        </div>
+
+        <p style="text-align: center; color: #a855f7; font-size: 24px; font-weight: 700; margin-top: 80px; line-height: 1.8;">
+            당신의 매장이 지역 상권의 트렌드를 선도하지 못한다면,<br>
+            결국 고객은 온라인이나 대형 쇼핑몰로 떠날 것입니다.
+        </p>
+    </section>
+
+    <section id="solution" class="section-dark">
+        <h2>💡 '주간 트렌드 스니펫' 보고서로<br>당신의 바잉을 혁신하세요</h2>
+        
+        <div class="solution-intro">
+            <p>로컬 패션 바잉 & 트렌드 큐레이터는 수도권 바잉 현장을 전담 마크하여, 지역 편집숍이 <span class="highlight">'성공적으로 판매할 수 있는'</span> 핵심 트렌드 정보만을 A4 1장에 응축하여 전달합니다.</p>
+        </div>
+
+        <div class="value-props">
+            <div class="value-card">
+                <h3>정보의 압축</h3>
+                <p>수많은 신상 중 '가장 팔릴 만한 핵심' 트렌드 3가지만 선별하여 제공.</p>
+            </div>
+            <div class="value-card">
+                <h3>시간 절약</h3>
+                <p>현장 이동 시간과 불필요한 시장 조사 시간을 90% 이상 절약.</p>
+            </div>
+            <div class="value-card">
+                <h3>데이터 기반 바잉</h3>
+                <p>단순 감이 아닌, 실제 시장 반응 데이터 기반 예측으로 재고 리스크 최소화.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section-darker">
+        <h2>✨ 핵심 기능 & 혜택</h2>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">✅</div>
+                <div class="feature-content">
+                    <h3>A4 1장, 초압축 트렌드 정보</h3>
+                    <p class="core">핵심: 수도권 주요 편집숍 및 쇼룸에서 포착된 '다음 주 유행할 아이템'의 상세 정보 및 바잉처.</p>
+                    <p class="benefit">혜택: 장황한 설명 없이, 즉시 바잉에 활용 가능한 실용적 체크리스트 확보.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <div class="feature-content">
+                    <h3>지역 특화 바잉 전략 세미나 (월 1회)</h3>
+                    <p class="core">핵심: 지역 대학교 의류학과(혹은 디자인과) 협력을 통한 '우리 지역 특화 바잉' 전략 공동 연구 세미나.</p>
+                    <p class="benefit">혜택: 우리 매장만의 고유한 바잉 기준을 확립하여 상품 경쟁력을 높이고 지역 인력 풀 확보.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📞</div>
+                <div class="feature-content">
+                    <h3>큐레이터 1:1 Q&A 채널</h3>
+                    <p class="core">핵심: 보고서 내용 외, 특정 품목이나 바잉 관련 질문을 전문 큐레이터에게 직접 문의 가능.</p>
+                    <p class="benefit">혜택: 바잉 과정에서 발생하는 불확실성을 즉시 해소하여 빠른 의사 결정 가능.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="trust" class="section-dark">
+        <h2>📢 이미 지역의 변화는 시작되었습니다</h2>
+        
+        <div class="trust-content">
+            <div class="trust-item">
+                <h3>🚀 MVP 파일럿 테스트 진행</h3>
+                <p>현재 지역 내 소규모 패션/라이프스타일 편집숍 사장님 5분과 1개월간 '주간 트렌드 스니펫' 보고서 무료 제공 및 피드백을 수집하며 서비스의 실효성을 검증하고 있습니다.</p>
+            </div>
+
+            <div class="trust-item">
+                <h3>🤝 협력 기관</h3>
+                <p>지역 내 소상공인 지원센터와 협력하여 사업 인지도를 높이고 있으며, 지역 대학교 의류학과와의 정기적 교류로 서비스의 전문성과 지역 연계성을 확보하고 있습니다.</p>
+            </div>
+
+            <div class="trust-item">
+                <h3>🎯 장기 비전</h3>
+                <p>지역 상권 활성화를 넘어, 지역 고유의 패션 바잉 기준을 확립하여 지역 정주 기반을 확고히 하는 것이 목표입니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="section-darker">
+        <h2>🚀 초기 베타 테스터 특별 모집</h2>
+        <p style="text-align: center; color: #c0c0c0; font-size: 20px; margin-bottom: 80px;">
+            당신의 매장을 지역 트렌드의 중심지로 만들 초기 파트너를 찾습니다.
+        </p>
+
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <span class="badge">Basic</span>
+                <h3>주간 스니펫 보고서</h3>
+                <div class="original-price">정상가 월 ₩150,000</div>
+                <div class="special-price">₩79,000 <small>/월</small></div>
+                <p style="color: #ec4899; font-weight: 700; margin-bottom: 25px; font-size: 18px;">⚡ 한정 인원</p>
+                <ul class="pricing-features">
+                    <li>매주 A4 1장 트렌드 스니펫 보고서</li>
+                    <li>큐레이터 1:1 Q&A 채
